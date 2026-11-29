@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://checkout.razorpay.com https://*.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://*.razorpay.com; connect-src 'self' https://interview-assistant-test.shubham0singh05.workers.dev/ https://*.razorpay.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; form-action 'self' https://api.razorpay.com; base-uri 'self'; object-src 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="description" content="AI Interview Assistant — Windows desktop app for mock interviews, coding practice and technical interview preparation. One-time lifetime license." />
+<meta name="author" content="Shubham Kumar" />
+<title>AI Interview Assistant — Windows Desktop App | Shubham Kumar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
+<!-- SRI: run `curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A`, then add integrity="sha384-<hash>" below.
+     Or self-host remixicon to remove this third-party dependency entirely. -->
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" crossorigin="anonymous" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a08'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='60' text-anchor='middle' fill='%23f5a623' font-weight='bold'%3ESK%3C/text%3E%3C/svg%3E" />
+<style>
+.product-hero{background:linear-gradient(180deg,rgba(245,166,35,.10),transparent 60%);border:1px solid var(--border);border-radius:12px;padding:56px 40px;text-align:center;position:relative;overflow:hidden}
+.product-hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(245,166,35,.06),transparent);transform:rotate(45deg);pointer-events:none;z-index:0}
+.product-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,166,35,.15);border:1px solid rgba(245,166,35,.35);color:var(--accent);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;padding:6px 16px;border-radius:50px;margin-bottom:20px}
+.product-title,.product-sub,.price-tag,.buy-note,.action-group,.buy-btn,.download-btn{position:relative;z-index:1}
+.product-title{font-family:var(--font-sans);font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:16px}
+.product-sub{font-size:1.1rem;color:var(--text-muted);max-width:600px;margin:0 auto 32px;line-height:1.7}
+.price-tag{display:inline-flex;align-items:baseline;gap:8px;font-family:var(--font-sans);font-size:2rem;font-weight:800;color:var(--accent);margin-bottom:24px}
+.buy-btn,.download-btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-sans);font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;border-radius:8px;text-decoration:none;transition:var(--transition);cursor:pointer}
+.buy-btn{background:var(--accent);color:var(--bg);border:0;padding:16px 40px;box-shadow:0 15px 40px var(--accent-glow)}
+.buy-btn:hover:not(:disabled){background:var(--accent-dim);transform:translateY(-3px);box-shadow:0 20px 50px var(--accent-glow)}
+.buy-btn:disabled{opacity:.6;cursor:not-allowed}
+.download-btn{background:transparent;border:1px solid var(--border);color:var(--text);padding:14px 32px}
+.download-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.download-btn:disabled{opacity:.6;cursor:progress}
+.download-btn[hidden],#cursor[hidden],.mode-banner[hidden]{display:none}
+.buy-btn:focus-visible,.download-btn:focus-visible,.skip-link:focus{outline:2px solid var(--accent);outline-offset:3px}
+.action-group{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.buy-note{margin-top:14px;font-size:.8rem;color:var(--text-muted)}
+#paymentStatus[data-kind=error]{color:#ff6b6b}#paymentStatus[data-kind=warn]{color:var(--accent)}#paymentStatus[data-kind=ok]{color:var(--success)}
+.mode-banner{display:inline-block;margin-bottom:16px;padding:6px 14px;border:1px dashed var(--accent);border-radius:6px;color:var(--accent);font-size:.78rem;position:relative;z-index:1}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--bg);color:var(--accent);padding:8px 14px;z-index:1000}.skip-link:focus{left:8px}
+#cursor,#scanlines{pointer-events:none}
+#cursor.is-hover{transform:translate(-50%,-50%) scale(2);background:var(--accent);opacity:.6}
+.section-head .section-title{text-align:center}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:26px 22px;transition:var(--transition)}
+.feature-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.feature-card h4{font-family:var(--font-sans);font-size:1rem;font-weight:800;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.feature-card h4 i{color:var(--accent)}
+.feature-card p{font-size:.88rem;color:var(--text-muted);line-height:1.7}
+.phase-table-wrap{overflow-x:auto;margin-top:8px}
+table.phase-table{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:.82rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+table.phase-table th{background:rgba(245,166,35,.08);color:var(--accent);text-align:left;padding:12px 14px;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:.75rem;border-bottom:1px solid var(--border)}
+table.phase-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.03);color:var(--text)}
+table.phase-table tr:last-child td{border-bottom:none}table.phase-table tr:hover{background:rgba(245,166,35,.04)}
+.status-done{color:var(--success);font-weight:700}
+.system-reqs{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:26px;margin-top:8px}
+.system-reqs h4{font-family:var(--font-sans);font-size:1rem;font-weight:800;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.system-reqs h4 i{color:var(--accent)}
+.system-reqs ul{list-style:disc;margin-left:20px;color:var(--text-muted);font-size:.88rem;line-height:1.8}
+.back-link{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--text-muted);margin-bottom:32px;transition:var(--transition)}
+.back-link:hover{color:var(--accent)}
+.js-reveal .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.js-reveal .reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.feature-card:hover,.buy-btn:hover,.download-btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to content</a>
+<div id="scanlines" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<nav id="navbar" class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand"><span class="prompt">shubham@</span><span class="host">portfolio</span><span class="dollarsign">:~$</span></div>
+    <div class="nav-menu">
+      <a href="index.html#home" class="nav-link">HOME</a>
+      <a href="index.html#about" class="nav-link">ABOUT</a>
+      <a href="index.html#skills" class="nav-link">SKILLS</a>
+      <a href="index.html#projects" class="nav-link">PROJECTS</a>
+      <a href="index.html#services" class="nav-link">SERVICES</a>
+      <a href="#buy" class="nav-link accent">AI INTERVIEW ASSISTANT</a>
+      <a href="index.html#contact" class="nav-link">CONTACT</a>
+    </div>
+    <a href="#buy" class="nav-btn">BUY NOW</a>
+  </div>
+</nav>
+
+<main id="app">
+  <section class="section" style="padding-top:80px;padding-bottom:60px">
+    <div class="container">
+      <a href="index.html" class="back-link"><i class="ri-arrow-left-line" aria-hidden="true"></i> BACK TO PORTFOLIO</a>
+      <div class="product-hero" id="buy">
+        <div class="product-badge">Desktop Application</div>
+        <h1 class="product-title">AI Interview<span class="accent"> Assistant</span></h1>
+        <div class="product-sub">A desktop application for mock interviews, coding practice and technical interview preparation, powered by cloud LLMs. Lifetime license, one-time payment. LLM usage is billed separately by your own provider.</div>
+        <div id="modeBanner" class="mode-banner" >TEST MODE — no real charges are made</div><br />
+        <div class="price-tag"><span id="priceCurrency">₹</span><span id="productPrice">1,000</span><span style="font-size:1rem">lifetime</span></div>
+        <div class="action-group">
+          <button type="button" id="purchase" class="buy-btn" disabled><i class="ri-wallet-line" aria-hidden="true"></i> <span id="purchaseLabel">BUY NOW — ₹1,000</span></button>
+          <button type="button" id="installer" class="download-btn" hidden><i class="ri-download-line" aria-hidden="true"></i> Download TEST PDF</button>
+          <a href="Interview-Assistant-Guide.pdf" class="download-btn" download><i class="ri-file-download-line" aria-hidden="true"></i> Download Guide PDF</a>
+        </div>
+        <p id="paymentStatus" class="buy-note" role="status" aria-live="polite"></p>
+        <noscript><p class="buy-note">JavaScript is required to purchase and download.</p></noscript>
+        <div class="buy-note">Lifetime license · Windows only · Bring your own LLM API key</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-head" style="text-align:center;margin-bottom:40px"><span class="section-tag">~ FEATURES</span><h2 class="section-title">what it <span class="accent">does</span></h2></div>
+      <div class="features-grid">
+        <div class="feature-card reveal"><h4><i class="ri-user-3-line" aria-hidden="true"></i> Mock Interview Sessions</h4><p>Practice interview questions with your own CV as context. Streaming Q&amp;A, session history, copy answers, and three answer-length presets.</p></div>
+        <div class="feature-card reveal"><h4><i class="ri-code-box-line" aria-hidden="true"></i> Coding Assistant</h4><p>Language detection for 6 languages (Python, C++, Java, JavaScript, C, Go) with 5-section solutions, syntax-highlighted editor, and Copy/Regenerate/Explain controls.</p></div>
+        <div class="feature-card reveal"><h4><i class="ri-file-text-line" aria-hidden="true"></i> CV Import &amp; Context</h4><p>Import PDF/DOCX/TXT resumes with parsing and extraction. Truthful context engine with anti-fabrication rules keeps answers grounded in your actual experience.</p></div>
+        <div class="feature-card reveal"><h4><i class="ri-mic-line" aria-hidden="true"></i> Voice Pipeline</h4><p>Voice interface fully powered by cloud LLMs — real-time audio to transcription, question detection, and answer generation. No local models required.</p></div>
+        <div class="feature-card reveal"><h4><i class="ri-eye-line" aria-hidden="true"></i> Screen Analysis</h4><p>One-click whole-screen capture reads questions from your screen and solves them — no region selection needed.</p></div>
+        <div class="feature-card reveal"><h4><i class="ri-shield-star-line" aria-hidden="true"></i> Privacy Mode</h4><p>A manual toggle hides your CV, history and API keys from screen capture, and the app window can be excluded from screen recordings and shares. Use it responsibly and follow the rules of any interview, exam or platform you use it on.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" style="text-align:center;margin-bottom:32px"><span class="section-tag">~ BUILD LOG</span><h2 class="section-title">development <span class="accent">phases</span></h2></div>
+      <div class="phase-table-wrap">
+        <table class="phase-table reveal">
+          <thead><tr><th>Phase</th><th>Feature</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Desktop shell: window, sidebar, dashboard</td><td class="status-done">✅ done</td></tr>
+            <tr><td>2</td><td>Glass dashboard, 7-section navigation, status cards</td><td class="status-done">✅ done</td></tr>
+            <tr><td>3</td><td>LLM provider layer: OpenAI-compatible, Gemini, OpenRouter, Anthropic, NVIDIA NIM, Groq, Grok/xAI</td><td class="status-done">✅ done</td></tr>
+            <tr><td>4</td><td>Settings: provider/model/API key, OS keyring storage, Test Connection</td><td class="status-done">✅ done</td></tr>
+            <tr><td>5</td><td>CV import (PDF/DOCX/TXT) with parsing, extraction, local storage, CV view</td><td class="status-done">✅ done</td></tr>
+            <tr><td>6</td><td>Interview Assistant: sessions, streaming Q&amp;A, lengths, copy, history</td><td class="status-done">✅ done</td></tr>
+            <tr><td>7</td><td>Prompt engine: 11 interview modes + short/normal/detailed presets</td><td class="status-done">✅ done</td></tr>
+            <tr><td>8</td><td>Audio subsystem: mic capture, LLM-powered transcription, all cloud-based</td><td class="status-done">✅ done</td></tr>
+            <tr><td>9</td><td>Real-time pipeline: audio → STT → question detection → answer generation</td><td class="status-done">✅ done</td></tr>
+            <tr><td>10</td><td>Screen Analysis: one-click whole-screen capture → Analyze Question</td><td class="status-done">✅ done</td></tr>
+            <tr><td>11</td><td>Coding Assistant: language detection, 5-section solutions, 6 languages</td><td class="status-done">✅ done</td></tr>
+            <tr><td>12</td><td>Coding UI: code editor with highlighting, Copy/Regenerate/Explain/Change Language</td><td class="status-done">✅ done</td></tr>
+            <tr><td>13</td><td>Session Manager: persisted sessions, continue/delete, provider/model/CV-use metadata</td><td class="status-done">✅ done</td></tr>
+            <tr><td>14</td><td>Smart context: relevance-based CV sections + history, truncation/summarization</td><td class="status-done">✅ done</td></tr>
+            <tr><td>15</td><td>Privacy Mode: manual toggle, guarded CV/history panels, credential masking</td><td class="status-done">✅ done</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head" style="text-align:center;margin-bottom:32px"><span class="section-tag">~ REQUIREMENTS</span><h2 class="section-title">system <span class="accent">specs</span></h2></div>
+      <div class="system-reqs reveal">
+        <h4><i class="ri-cpu-line" aria-hidden="true"></i> What you need</h4>
+        <ul>
+          <li>Windows PC (Windows only)</li>
+          <li>Your own API key for a supported LLM provider (OpenAI, Gemini, Anthropic, Groq, etc.); provider usage costs are separate</li>
+          <li>Internet access (all processing is cloud LLM-based)</li>
+          <li>No Python and no extra dependencies: download the installer and run it</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="prompt">shubham@</span><span class="host">portfolio</span><span class="dollarsign">:~$</span></div>
+      <div class="footer-links">
+        <a href="index.html#home">HOME</a><a href="index.html#about">ABOUT</a><a href="index.html#skills">SKILLS</a><a href="index.html#projects">PROJECTS</a><a href="#buy">AI INTERVIEW ASSISTANT</a><a href="index.html#contact">CONTACT</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://github.com/05Shubham-kumar" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ri-github-fill"></i></a>
+        <a href="https://www.linkedin.com/in/shubham-kumar-05s2005/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ri-linkedin-box-fill"></i></a>
+        <a href="index.html#contact" id="emailLink" aria-label="Email"><i class="ri-mail-fill"></i></a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> <span class="accent">Shubham Kumar</span>. All rights reserved.</p>
+      <p class="footer-tagline">AI Interview Assistant — Commercial Product</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<script src="app-test.js" defer></script>
+</body>
+</html>
