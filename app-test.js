@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const CONFIG = Object.freeze({
-    api: 'https://interview-assistant-test.shubham0singh05.workers.dev/',
+    api: 'https://interview-assistant-test.shubham0singh05.workers.dev',
     mode: 'test',
     amount: 100000,
     currency: 'INR',
