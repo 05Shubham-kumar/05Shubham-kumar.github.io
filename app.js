@@ -1,13 +1,13 @@
 'use strict';
 (() => {
   const CONFIG = Object.freeze({
-    api: 'https://interview-assistant-test.shubham0singh05.workers.dev',
+    api: 'https://interview-assistant.shubham0singh05.workers.dev',
     mode: 'test',
     amount: 100000,
     currency: 'INR',
     productName: 'AI Interview Assistant',
-    installerName: 'Interview_Assistant_-_New_Device_Guide.pdf',
-    storageKey: 'iaa.order.test.v2',
+    installerName: 'AIInterviewAssistant-Setup.exe',
+    storageKey: 'iaa.order.v2',
     unpaidTtlMs: 7 * 24 * 3600 * 1000,
     contactUser: 'shubham0singh05',
     contactHost: 'gmail.com'
