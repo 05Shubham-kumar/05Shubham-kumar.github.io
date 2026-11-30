@@ -2,7 +2,7 @@
 (() => {
   const CONFIG = Object.freeze({
     api: 'https://interview-assistant.shubham0singh05.workers.dev',
-    mode: 'test',
+    mode: 'live',
     amount: 100000,
     currency: 'INR',
     productName: 'AI Interview Assistant',
