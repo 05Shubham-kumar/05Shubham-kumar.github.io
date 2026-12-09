@@ -1047,3 +1047,16 @@ ul {
     padding: 80px 0;
   }
 }
+
+/* Embedded feature-space plot */
+.terminal-model { margin: 14px 0 16px; border: 1px solid var(--border); background: var(--bg); }
+.terminal-model figcaption { padding: 3px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: .75rem; }
+.terminal-model button { padding: 4px 7px; border: 1px solid transparent; border-radius: 3px; color: var(--accent); background: transparent; font: inherit; cursor: pointer; }
+.terminal-model button:hover, .terminal-model button:focus-visible { border-color: var(--accent); }
+.terminal-model canvas { display: block; width: 100%; height: clamp(156px, 16vw, 202px); background: radial-gradient(ellipse at center, #201707, transparent 72%), radial-gradient(circle, #4a3720 1px, transparent 1px) 0 0 / 16px 16px; }
+.terminal-window { min-width: 0; }
+.terminal-body .typing { min-width: 0; overflow-wrap: anywhere; }
+.terminal-body .boot-prompt { display: block; }
+@media (max-width: 480px) {
+  .terminal-body { padding: 16px; }
+}

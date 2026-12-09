@@ -16,7 +16,7 @@
 
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261209" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a08'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='60' text-anchor='middle' fill='%23f5a623' font-weight='bold'%3ESK%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
@@ -56,6 +56,13 @@
           <div class="terminal-body">
             <div class="boot-line" id="bootLine"></div>
             <div class="boot-output" id="bootOutput"></div>
+            <figure class="terminal-model" id="terminalModel" hidden>
+              <figcaption>
+                <span>feature_space.py</span>
+                <button type="button" aria-label="Automatic rotation" aria-pressed="true">Pause</button>
+              </figcaption>
+              <canvas role="img" aria-label="An amber wireframe cube with data points plotted in three dimensions."></canvas>
+            </figure>
             <div class="boot-prompt">shubham@portfolio:~$ <span class="typing" id="typewriter"></span><span class="blink">_</span></div>
           </div>
         </div>
@@ -75,7 +82,7 @@
           </div>
           <div class="home-links">
             <a href="desktop-app.html" class="btn btn-primary home-buy-btn">
-              <i class="ri-shopping-cart-line"></i> BUY AI INTERVIEW ASSISTANT
+              <i class="ri-shopping-cart-line"></i> EXPLORE AI INTERVIEW ASSISTANT
             </a>
             <a href="https://github.com/05Shubham-kumar" target="_blank" rel="noopener" class="home-link">
               <i class="ri-github-line"></i> github.com/05Shubham-kumar
@@ -266,6 +273,6 @@
   </footer>
 
   <script src="data.js?v=2"></script>
-  <script src="main.js"></script>
+  <script src="main.js?v=20261209"></script>
 </body>
 </html>

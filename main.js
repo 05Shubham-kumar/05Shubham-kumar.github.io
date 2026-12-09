@@ -1,5 +1,6 @@
 window.addEventListener('DOMContentLoaded', () => {
   try { initBootSequence(); } catch (e) { console.warn('boot error', e); }
+  initTerminalModel();
   try { initNavbar(); } catch (e) { console.warn('navbar error', e); }
   try { buildSkills(); } catch (e) { console.warn('skills error', e); }
   try { buildProjects(); } catch (e) { console.warn('projects error', e); }
@@ -295,4 +296,122 @@ function initCursor() {
       cursor.style.opacity = '1';
     });
   });
+}
+
+function initTerminalModel() {
+  const model = document.getElementById('terminalModel');
+  if (!model) return;
+  const canvas = model.querySelector('canvas');
+  const pen = canvas.getContext('2d');
+  if (!pen) return;
+
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const button = model.querySelector('button');
+  const palette = getComputedStyle(model);
+  const accent = palette.getPropertyValue('--accent').trim();
+  const success = palette.getPropertyValue('--success').trim();
+  const corners = Array.from({ length: 8 }, (_, i) =>
+    [i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1]
+  );
+  const samples = Array.from({ length: 44 }, (_, i) => {
+    const group = i < 22 ? -1 : 1;
+    const phase = i * 2.39996;
+    const spread = (i % 11) / 11;
+    return [group * .44 + Math.cos(phase) * spread * .41,
+      group * .24 + Math.sin(phase) * spread * .57,
+      Math.sin(phase * .61) * .72, group];
+  });
+
+  let angle = .62;
+  let width = 0;
+  let height = 0;
+  let frame = 0;
+  let previous = 0;
+  let inView = false;
+  let rotating = !motion.matches;
+
+  function draw() {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const tilt = .41;
+    const size = Math.min(width, height) * .27;
+    function project([x, y, z]) {
+      const across = x * cos - z * sin;
+      const depth = x * sin + z * cos;
+      const up = y * Math.cos(tilt) - depth * Math.sin(tilt);
+      const forward = y * Math.sin(tilt) + depth * Math.cos(tilt);
+      const perspective = 5.7 / (5.7 - forward);
+      return [width / 2 + across * size * perspective,
+        height / 2 - up * size * perspective, forward];
+    }
+
+    pen.clearRect(0, 0, width, height);
+    const cube = corners.map(project);
+    pen.strokeStyle = accent;
+    pen.lineWidth = 1;
+    for (let i = 0; i < cube.length; i++) {
+      for (const axis of [1, 2, 4]) {
+        if (i & axis) continue;
+        const [x, y, depth] = cube[i];
+        const [endX, endY, endDepth] = cube[i | axis];
+        pen.globalAlpha = .47 + (depth + endDepth) * .12;
+        pen.beginPath();
+        pen.moveTo(x, y);
+        pen.lineTo(endX, endY);
+        pen.stroke();
+      }
+    }
+    for (const point of samples) {
+      const [x, y, depth] = project(point);
+      pen.globalAlpha = .72 + depth * .15;
+      pen.fillStyle = point[3] > 0 ? accent : success;
+      const radius = 1.55 + depth * .32;
+      pen.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    }
+    pen.globalAlpha = 1;
+  }
+
+  function tick(now) {
+    if (previous) angle += Math.min(35, now - previous) * .00047;
+    previous = now;
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function syncAnimation() {
+    if (rotating && inView && !document.hidden) {
+      if (!frame) frame = requestAnimationFrame(tick);
+    } else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previous = 0;
+    }
+  }
+
+  function setRotating(value) {
+    rotating = value;
+    button.setAttribute('aria-pressed', String(value));
+    button.textContent = value ? 'Pause' : 'Rotate';
+    syncAnimation();
+  }
+
+  model.hidden = false;
+  new ResizeObserver(() => {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const pixelRatio = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    pen.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    draw();
+  }).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncAnimation();
+  }).observe(model);
+
+  setRotating(rotating);
+  button.addEventListener('click', () => setRotating(!rotating));
+  motion.addEventListener('change', event => setRotating(!event.matches));
+  document.addEventListener('visibilitychange', syncAnimation);
 }

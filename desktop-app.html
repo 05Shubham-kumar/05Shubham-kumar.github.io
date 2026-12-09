@@ -5,7 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://checkout.razorpay.com https://*.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://*.razorpay.com; connect-src 'self' https://interview-assistant.shubham0singh05.workers.dev https://*.razorpay.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; form-action 'self' https://api.razorpay.com; base-uri 'self'; object-src 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta name="description" content="AI Interview Assistant — Windows desktop app for mock interviews, coding practice and technical interview preparation. One-time lifetime license." />
+<meta name="description" content="Prepare for technical interviews with CV-based mock sessions and coding practice. Windows desktop app, ₹1,000 one-time license. Bring your own AI provider key." />
+<link rel="canonical" href="https://05shubham-kumar.github.io/desktop-app.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="AI Interview Assistant for Windows" />
+<meta property="og:description" content="Rehearse technical interviews with your own CV. One-time ₹1,000 app license and separately billed AI provider usage." />
+<meta property="og:url" content="https://05shubham-kumar.github.io/desktop-app.html" />
 <meta name="author" content="Shubham Kumar" />
 <title>AI Interview Assistant — Windows Desktop App | Shubham Kumar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,7 +19,7 @@
 <!-- SRI: run `curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A`, then add integrity="sha384-<hash>" below.
      Or self-host remixicon to remove this third-party dependency entirely. -->
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" crossorigin="anonymous" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=20261209" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a08'/%3E%3Ctext x='50' y='70' font-family='monospace' font-size='60' text-anchor='middle' fill='%23f5a623' font-weight='bold'%3ESK%3C/text%3E%3C/svg%3E" />
 <style>
 .product-hero{background:linear-gradient(180deg,rgba(245,166,35,.10),transparent 60%);border:1px solid var(--border);border-radius:12px;padding:56px 40px;text-align:center;position:relative;overflow:hidden}
@@ -62,6 +67,29 @@ table.phase-table tr:last-child td{border-bottom:none}table.phase-table tr:hover
 .js-reveal .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
 .js-reveal .reveal.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.feature-card:hover,.buy-btn:hover,.download-btn:hover{transform:none}}
+.product-jump{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:20px}
+.product-jump a,.buyer-content p a,.buyer-facts a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.product-hero .mode-banner{margin:8px 0 0}
+.product-billing{max-width:58ch;margin-inline:auto;font-size:.95rem;color:var(--text)}
+.product-section{padding-block:clamp(44px,7vw,88px);scroll-margin-top:75px;border-top:1px solid var(--border)}
+#buy{scroll-margin-top:90px}
+.buyer-content{max-width:880px}
+.buyer-content .section-title{margin-bottom:18px}
+.buyer-intro{color:var(--text-muted);line-height:1.65;margin-bottom:20px}
+.practice-terminal{font-family:var(--font-mono);border:1px solid var(--border);border-radius:6px;background:var(--surface);padding:clamp(15px,3vw,28px)}
+.practice-terminal p,.buyer-detail p,.buyer-facts dd{line-height:1.65}
+.practice-terminal .sample-role{font-size:.78rem;color:var(--success);margin:14px 0 3px}
+.practice-terminal .sample-role:first-child{margin-top:0}
+.practice-terminal .buyer-detail{margin-top:16px}
+.buyer-detail{border-top:1px solid var(--border);padding:13px 0}
+.buyer-detail summary{font-weight:700;color:var(--accent);cursor:pointer;padding:3px 0}
+.buyer-detail p{padding-top:8px;color:var(--text)}
+.buyer-detail summary:focus-visible,.product-jump a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.buyer-facts{margin:0 0 14px}
+.buyer-facts div{display:grid;grid-template-columns:minmax(135px,.5fr) minmax(0,1.5fr);gap:6px 20px;border-top:1px solid var(--border);padding:14px 0}
+.buyer-facts dt{font-weight:700;color:var(--accent)}
+.features-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+@media(max-width:600px){.product-hero{padding:30px 16px}.buy-btn,.download-btn{padding:12px 16px;justify-content:center}.buyer-facts div{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -90,10 +118,10 @@ table.phase-table tr:last-child td{border-bottom:none}table.phase-table tr:hover
     <div class="container">
       <a href="index.html" class="back-link"><i class="ri-arrow-left-line" aria-hidden="true"></i> BACK TO PORTFOLIO</a>
       <div class="product-hero" id="buy">
-        <div class="product-badge">Desktop Application</div>
+        <div class="product-badge">Technical interview prep · Windows</div>
         <h1 class="product-title">AI Interview<span class="accent"> Assistant</span></h1>
-        <div class="product-sub">A desktop application for mock interviews, coding practice and technical interview preparation, powered by cloud LLMs. Lifetime license, one-time payment. LLM usage is billed separately by your own provider.</div>
-        <div id="modeBanner" class="mode-banner" hidden>TEST MODE — no real charges are made</div><br />
+        <p class="product-sub">Preparing for a technical role? Rehearse questions based on your CV, practice coding problems, and revisit your sessions before interview day.</p>
+
         <div class="price-tag"><span id="priceCurrency">₹</span><span id="productPrice">1,000</span><span style="font-size:1rem">lifetime</span></div>
         <div class="action-group">
           <button type="button" id="purchase" class="buy-btn" disabled><i class="ri-wallet-line" aria-hidden="true"></i> <span id="purchaseLabel">BUY NOW — ₹1,000</span></button>
@@ -102,7 +130,14 @@ table.phase-table tr:last-child td{border-bottom:none}table.phase-table tr:hover
         </div>
         <p id="paymentStatus" class="buy-note" role="status" aria-live="polite"></p>
         <noscript><p class="buy-note">JavaScript is required to purchase and download.</p></noscript>
-        <div class="buy-note">Lifetime license · Windows only · Bring your own LLM API key</div>
+        <div id="modeBanner" class="mode-banner" hidden></div>
+        <p class="buy-note product-billing">One-time app license. Your AI provider bills API usage separately. Windows and an API key are required.</p>
+        <nav class="product-jump" aria-label="Product page">
+          <a href="#demo">Sample session</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#compare">Compare options</a>
+          <a href="#faq">FAQ</a>
+        </nav>
       </div>
     </div>
   </section>
@@ -115,18 +150,70 @@ table.phase-table tr:last-child td{border-bottom:none}table.phase-table tr:hover
         <div class="feature-card reveal"><h4><i class="ri-code-box-line" aria-hidden="true"></i> Coding Assistant</h4><p>Language detection for 6 languages (Python, C++, Java, JavaScript, C, Go) with 5-section solutions, syntax-highlighted editor, and Copy/Regenerate/Explain controls.</p></div>
         <div class="feature-card reveal"><h4><i class="ri-file-text-line" aria-hidden="true"></i> CV Import &amp; Context</h4><p>Import PDF/DOCX/TXT resumes with parsing and extraction. Truthful context engine with anti-fabrication rules keeps answers grounded in your actual experience.</p></div>
         <div class="feature-card reveal"><h4><i class="ri-mic-line" aria-hidden="true"></i> Voice Pipeline</h4><p>Voice interface fully powered by cloud LLMs — real-time audio to transcription, question detection, and answer generation. No local models required.</p></div>
-        <div class="feature-card reveal"><h4><i class="ri-eye-line" aria-hidden="true"></i> Screen Analysis</h4><p>One-click whole-screen capture reads questions from your screen and solves them — no region selection needed.</p></div>
-        <div class="feature-card reveal"><h4><i class="ri-shield-star-line" aria-hidden="true"></i> Privacy Mode</h4><p>A manual toggle hides your CV, history and API keys from screen capture, and the app window can be excluded from screen recordings and shares. Use it responsibly and follow the rules of any interview, exam or platform you use it on.</p></div>
+        <div class="feature-card reveal"><h4><i class="ri-eye-line" aria-hidden="true"></i> Screen Analysis</h4><p>Capture a practice question you have permission to share and review it during a mock session.</p></div>
+        <div class="feature-card reveal"><h4><i class="ri-shield-star-line" aria-hidden="true"></i> Privacy Mode</h4><p>Mask sensitive CV details, session history, and credentials when sharing your screen during practice. See the FAQ for cloud processing and acceptable use.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section id="demo" class="section product-section" aria-labelledby="demo-title">
+    <div class="container buyer-content">
+      <h2 class="section-title" id="demo-title">A sample <span class="accent">practice session</span></h2>
+      <p class="buyer-intro">An illustrative example of how you can rehearse a technical answer using your own CV.</p>
+      <div class="practice-terminal">
+        <p class="sample-role">CV EXCERPT</p>
+        <p>Built a model to predict esports match outcomes using Elo ratings and rolling match statistics.</p>
+        <p class="sample-role">MOCK INTERVIEW QUESTION</p>
+        <p>How did you validate your model without letting future match results leak into your training data?</p>
+        <details class="buyer-detail">
+          <summary>Reveal an example answer outline</summary>
+          <p>Explain how you would split matches chronologically, calculate rolling features using only earlier matches, and compare the model with a baseline. Use the methods and results you can substantiate from your own work.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section product-section" aria-labelledby="pricing-title">
+    <div class="container buyer-content">
+      <h2 class="section-title" id="pricing-title">Pricing and <span class="accent">API costs</span></h2>
+      <dl class="buyer-facts">
+        <div><dt>App license</dt><dd>One ₹1,000 payment for the Windows app’s lifetime license. The app has one plan and no recurring app subscription.</dd></div>
+        <div><dt>AI usage</dt><dd>Bring your own provider API key. Your provider charges for requests based on the model and usage.</dd></div>
+        <div><dt>Illustrative monthly usage</dt><dd>100,000 input tokens and 50,000 output tokens would cost about US$0.30 at OpenAI’s GPT-5.4 mini standard text rates. This is a sample calculation. Voice, image requests, taxes, and your actual usage can change the bill. <a href="https://developers.openai.com/api/docs/models/gpt-5.4-mini">View the provider’s current rates</a>.</dd></div>
+        <div><dt>Refunds, devices, and updates</dt><dd>Contact Shubham before paying to confirm the current refund policy, device or transfer rules, and which updates are included. <a href="index.html#contact">Ask about purchase terms</a>.</dd></div>
+      </dl>
+      <a class="btn btn-outline" href="#buy">Back to checkout</a>
+    </div>
+  </section>
+
+  <section id="compare" class="section product-section" aria-labelledby="compare-title">
+    <div class="container buyer-content">
+      <h2 class="section-title" id="compare-title">Choose how to <span class="accent">practice</span></h2>
+      <dl class="buyer-facts">
+        <div><dt>AI Interview Assistant</dt><dd>Choose it for CV-based mock sessions, coding exercises, and saved history in a Windows app. Pay once for the app, then choose and pay your AI provider separately.</dd></div>
+        <div><dt>General-purpose chatbot</dt><dd>A flexible option for occasional text practice if you already use one. You can write your own prompts and organize your notes and practice sessions yourself.</dd></div>
+        <div><dt>Hosted interview-prep service</dt><dd>Consider a browser-based service if you need access on multiple operating systems or want the service to manage AI access. Check what its plan includes and how it handles your CV.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="faq" class="section product-section" aria-labelledby="faq-title">
+    <div class="container buyer-content">
+      <h2 class="section-title" id="faq-title">Frequently asked <span class="accent">questions</span></h2>
+      <details class="buyer-detail"><summary>What do I need to run it?</summary><p>A Windows PC, internet access, and your own API key from a supported provider. Download and run the Windows installer after payment is confirmed. The desktop app is Windows-only.</p></details>
+      <details class="buyer-detail"><summary>Which AI providers can I use?</summary><p>The provider settings support OpenAI-compatible endpoints, Gemini, OpenRouter, Anthropic, NVIDIA NIM, Groq, and xAI. Check the capabilities and pricing of the model you select, especially for voice or screen input.</p></details>
+      <details class="buyer-detail"><summary>Where are my CV and API key stored?</summary><p>Imported CV data is stored locally and API keys use the operating system keyring. The selected cloud provider processes requests, which may contain relevant CV excerpts, text, audio, or screenshots depending on the feature. Review your provider’s data and retention policies before sharing sensitive information.</p></details>
+      <details class="buyer-detail"><summary>Can I use it in a real interview or assessment?</summary><p>Use it for mock interviews and preparation. For a live interview, assessment, or exam, get explicit permission from the organizer before using any AI assistance. Get permission before recording or uploading anyone else’s material.</p></details>
+      <details class="buyer-detail"><summary>How do I get help with checkout or installation?</summary><p>After checkout confirms payment, the download button appears on this page. Read the <a href="Interview-Assistant-Guide.pdf" download>setup guide</a> or <a href="index.html#contact">contact Shubham</a> if you need help.</p></details>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="section-head" style="text-align:center;margin-bottom:32px"><span class="section-tag">~ BUILD LOG</span><h2 class="section-title">development <span class="accent">phases</span></h2></div>
-      <div class="phase-table-wrap">
-        <table class="phase-table reveal">
-          <thead><tr><th>Phase</th><th>Feature</th><th>Status</th></tr></thead>
+      <details class="buyer-detail"><summary>View the development milestones</summary><div class="phase-table-wrap">
+        <table class="phase-table">
+          <thead><tr><th scope="col">Phase</th><th scope="col">Feature</th><th scope="col">Status</th></tr></thead>
           <tbody>
             <tr><td>1</td><td>Desktop shell: window, sidebar, dashboard</td><td class="status-done">✅ done</td></tr>
             <tr><td>2</td><td>Glass dashboard, 7-section navigation, status cards</td><td class="status-done">✅ done</td></tr>
@@ -145,7 +232,7 @@ table.phase-table tr:last-child td{border-bottom:none}table.phase-table tr:hover
             <tr><td>15</td><td>Privacy Mode: manual toggle, guarded CV/history panels, credential masking</td><td class="status-done">✅ done</td></tr>
           </tbody>
         </table>
-      </div>
+      </div></details>
     </div>
   </section>
 
@@ -187,6 +274,6 @@ table.phase-table tr:last-child td{border-bottom:none}table.phase-table tr:hover
 </footer>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=20261209" defer></script>
 </body>
 </html>

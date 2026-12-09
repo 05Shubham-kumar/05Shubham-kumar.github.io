@@ -135,9 +135,12 @@
 
     buyLabel.textContent = defaultLabel;
 
-    if (CONFIG.mode === 'test') {
-      const b = $('modeBanner');
-      if (b) b.hidden = false;
+    const modeBanner = $('modeBanner');
+    if (modeBanner) {
+      modeBanner.textContent = CONFIG.mode === 'test'
+        ? 'Test checkout · No real charges'
+        : 'Razorpay live checkout · Real payment when completed';
+      modeBanner.hidden = false;
     }
 
     const say = (text, kind = '') => {
