@@ -110,6 +110,34 @@
     }
   }
 
+  async function updateDownloadCount() {
+    const row = $('downloadCount');
+    const value = $('downloadCountValue');
+    const baseline = $('downloadCountBaseline');
+    if (!row || !value || !baseline || CONFIG.mode !== 'live') return;
+
+    try {
+      const response = await fetch(CONFIG.api + '/download-count', {
+        credentials: 'omit',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(5000)
+      });
+      if (!response.ok) return;
+      const { count, starting_count } = await response.json();
+      if (!Number.isSafeInteger(count) || !Number.isSafeInteger(starting_count) ||
+          starting_count < 0 || count < starting_count) return;
+
+      const format = new Intl.NumberFormat('en-IN');
+      value.textContent = format.format(count);
+      baseline.textContent = starting_count > 0
+        ? '(includes a starting count of ' + format.format(starting_count) + ')'
+        : '';
+      row.hidden = false;
+    } catch {
+      // The counter is optional and independent of checkout.
+    }
+  }
+
   function initPayments() {
     const buy = $('purchase');
     const buyLabel = $('purchaseLabel');
@@ -581,6 +609,7 @@
         }, 60000);
 
         say('Installer download started.', 'ok');
+        void updateDownloadCount();
 
       } catch (e) {
         say(e.message || 'Download failed.', 'error');
@@ -624,4 +653,5 @@
   safe(initReveals);
   safe(initMisc);
   safe(initPayments);
+  void updateDownloadCount();
 })();

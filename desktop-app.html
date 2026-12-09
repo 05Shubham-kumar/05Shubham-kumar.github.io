@@ -70,6 +70,7 @@ table.phase-table tr:last-child td{border-bottom:none}table.phase-table tr:hover
 .product-jump{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:20px}
 .product-jump a,.buyer-content p a,.buyer-facts a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .product-hero .mode-banner{margin:8px 0 0}
+.download-count{position:relative;z-index:1;margin:12px 0 0;color:var(--text);font-size:.9rem}.download-count strong{color:var(--accent)}.download-count span{color:var(--text-muted);font-size:.82rem}
 .product-billing{max-width:58ch;margin-inline:auto;font-size:.95rem;color:var(--text)}
 .product-section{padding-block:clamp(44px,7vw,88px);scroll-margin-top:75px;border-top:1px solid var(--border)}
 #buy{scroll-margin-top:90px}
@@ -131,6 +132,7 @@ table.phase-table tr:last-child td{border-bottom:none}table.phase-table tr:hover
         <p id="paymentStatus" class="buy-note" role="status" aria-live="polite"></p>
         <noscript><p class="buy-note">JavaScript is required to purchase and download.</p></noscript>
         <div id="modeBanner" class="mode-banner" hidden></div>
+        <p id="downloadCount" class="download-count" hidden><strong id="downloadCountValue"></strong> installer downloads <span id="downloadCountBaseline"></span></p>
         <p class="buy-note product-billing">One-time app license. Your AI provider bills API usage separately. Windows and an API key are required.</p>
         <nav class="product-jump" aria-label="Product page">
           <a href="#demo">Sample session</a>
@@ -274,6 +276,6 @@ table.phase-table tr:last-child td{border-bottom:none}table.phase-table tr:hover
 </footer>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
-<script src="app.js?v=20261209" defer></script>
+<script src="app.js?v=20261209-downloads" defer></script>
 </body>
 </html>
